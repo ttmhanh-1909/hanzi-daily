@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Hanzi Daily: học chữ Hán HSK1 với flashcard, luyện gõ pinyin, lật thẻ, vuốt thẻ.">
+<title>Hanzi Daily · Hán ngữ 1</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📇</text></svg>">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<div class="sakura" id="sakura" aria-hidden="true">
+  <svg class="branch l" viewBox="0 0 200 120">
+    <defs><g id="fl"><g fill="#ffd3e6"><circle cx="0" cy="-10" r="8"/><circle cx="9.5" cy="-3.1" r="8"/><circle cx="5.9" cy="8.1" r="8"/><circle cx="-5.9" cy="8.1" r="8"/><circle cx="-9.5" cy="-3.1" r="8"/></g><circle r="3.5" fill="#ff6fa8"/></g></defs>
+    <g stroke="#6b4a6e" fill="none" stroke-linecap="round">
+      <path d="M0 30 C50 24 90 40 130 35 S185 26 200 32" stroke-width="4.5"/>
+      <path d="M60 30 C68 16 84 9 102 7" stroke-width="2.5"/>
+      <path d="M118 36 C126 50 140 58 158 60" stroke-width="2.5"/>
+      <path d="M150 33 C158 24 170 20 186 19" stroke-width="2"/>
+    </g>
+    <use href="#fl" transform="translate(45 28) scale(.6)"/>
+    <use href="#fl" transform="translate(102 8) scale(.55)"/>
+    <use href="#fl" transform="translate(135 35) scale(.6)"/>
+    <use href="#fl" transform="translate(158 60) scale(.55)"/>
+    <use href="#fl" transform="translate(186 19) scale(.55)"/>
+  </svg>
+  <svg class="branch r" viewBox="0 0 200 120">
+    <g stroke="#6b4a6e" fill="none" stroke-linecap="round">
+      <path d="M0 40 C40 34 80 22 120 26 S170 36 200 30" stroke-width="4"/>
+      <path d="M90 28 C96 14 110 8 126 6" stroke-width="2.5"/>
+      <path d="M140 30 C146 44 158 52 176 54" stroke-width="2"/>
+    </g>
+    <use href="#fl" transform="translate(70 36) scale(.55)"/>
+    <use href="#fl" transform="translate(126 7) scale(.55)"/>
+    <use href="#fl" transform="translate(176 54) scale(.6)"/>
+  </svg>
+</div>
+<div class="app">
+  <header>
+    <div>
+      <h1>Hanzi Daily</h1>
+      <div class="sub" id="slogan" aria-live="polite"></div>
+    </div>
+    <div class="stats"><b id="statKnown">0</b> / <span id="statTotal">0</span> đã thuộc</div>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab on" id="tabFlash">🀄 Thẻ chữ</button>
+    <button class="tab" id="tabType">⌨️ Luyện gõ (Typing Practice)</button>
+    <button class="tab" id="tabRead">📖 Bài khóa</button>
+  </div>
+
+  <div id="viewFlash">
+  <nav class="lessons" id="lessons" aria-label="Chọn bài"></nav>
+
+  <div class="toolbar">
+    <div class="seg" role="group" aria-label="Lọc thẻ">
+      <button id="modeAll" class="on">Tất cả</button>
+      <button id="modeTodo">Chưa thuộc</button>
+    </div>
+    <button class="btn-ghost" id="shuffle">🔀 Xáo trộn</button>
+    <span class="spacer"></span>
+    <button class="btn-ghost" id="reset">Đặt lại</button>
+  </div>
+
+  <div class="progress"><div id="bar"></div></div>
+  <div class="meta"><span id="pos"></span><span id="scopeName"></span></div>
+
+  <div class="scene" id="scene">
+    <div class="swipe-hint r" id="hintR">Thuộc ✓</div>
+    <div class="swipe-hint l" id="hintL">Coi lại ↺</div>
+    <div class="card" id="card" tabindex="0" role="button" aria-label="Lật thẻ">
+      <div class="face front">
+        <div class="grid"><span class="hanzi" id="hanzi"></span></div>
+        <div class="hint">Nhấn hoặc bấm Space để lật</div>
+      </div>
+      <div class="face back">
+        <span class="known-badge" id="knownBadge">✓ Đã thuộc</span>
+        <div class="back-top">
+          <div class="py" id="py"></div>
+          <button class="speak" id="speak" aria-label="Phát âm">🔊</button>
+        </div>
+        <div class="vi" id="vi"></div>
+        <div class="mean" id="mean"></div>
+        <div class="en" id="en"></div>
+        <div class="use" id="use"></div>
+        <div class="exbox"><div class="exz" id="exz"></div><div class="exp" id="exp"></div></div>
+        <div class="divider"></div>
+        <div class="tags">
+          <span class="tag green" id="rad"></span>
+          <span class="tag purple" id="strokes"></span>
+          <span class="tag amber" id="lessonTag"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty" id="empty" hidden></div>
+
+  <div class="controls" id="controls">
+    <button id="prev" aria-label="Thẻ trước">←</button>
+    <button id="known">✓ Đánh dấu đã thuộc</button>
+    <button id="next" aria-label="Thẻ sau">→</button>
+  </div>
+  <div class="shortcuts">Phím tắt: ← → chuyển thẻ · Space lật · K đánh dấu · S nghe</div>
+  </div>
+
+  <div id="viewType" hidden>
+    <section class="glass panel" id="setup">
+      <h2>Luyện gõ (Typing Practice)</h2>
+
+      <div class="lbl">Chế độ chuyển đổi</div>
+      <div class="segs">
+        <button class="seg-btn" data-dir="hz2py">Hanzi → Pinyin</button>
+        <button class="seg-btn" data-dir="py2hz">Pinyin → Hanzi</button>
+        <button class="seg-btn" data-dir="vi2hz">Tiếng Việt → Hanzi</button>
+      </div>
+
+      <div class="lbl">Phạm vi nội dung</div>
+      <div class="modes">
+        <button class="mode-card" data-tmode="char"><span class="glyph">单字</span><b>Chữ đơn</b><small>Từng chữ</small></button>
+        <button class="mode-card" data-tmode="word"><span class="glyph">词语</span><b>Từ ghép</b><small>Từng từ</small></button>
+        <button class="mode-card" data-tmode="sent"><span class="glyph">句子</span><b>Câu</b><small>Cả câu</small></button>
+      </div>
+
+      <div class="lbl">Chọn bài</div>
+      <div class="lessons" id="tLessons"></div>
+
+      <div class="avail" id="tAvail"></div>
+      <button class="start" id="tStart">Bắt đầu →</button>
+      <button class="btn-ghost wide" id="tReview">Ôn từ đã sai (0)</button>
+    </section>
+
+    <section class="glass panel" id="round" hidden>
+      <div class="rtop"><span id="rProg"></span><span id="tMode"></span><span id="rScore"></span></div>
+      <div class="progress"><div id="rBar"></div></div>
+      <div class="tcard">
+        <div class="tword" id="tWord"></div>
+        <div class="tsub" id="tHint"></div>
+        <div class="tmean" id="tMean"></div>
+        <input id="tInput" class="tinput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…">
+        <div class="tfeed" id="tFeed"></div>
+      </div>
+      <div class="tactions">
+        <button class="btn-ghost" id="revealBtn">👁 Xem đáp án</button>
+        <button class="btn-ghost" id="skipBtn">⏭ Bỏ qua</button>
+      </div>
+      <div class="thelp">Enter kiểm tra · Enter lần nữa để sang câu tiếp · Esc thoát</div>
+      <button class="btn-ghost exit" id="rExit">Thoát lượt</button>
+    </section>
+
+    <section class="glass panel" id="done" hidden>
+      <div class="kicker" style="text-align:center">Thống kê phiên luyện</div>
+      <div class="dscore" id="dScore"></div>
+      <div class="dpct" id="dPct"></div>
+      <div class="dmsg" id="dMsg"></div>
+      <div class="statgrid" id="dStats"></div>
+      <div class="lbl">Các mục cần ôn lại</div>
+      <div class="missed" id="dMissed"></div>
+      <div class="dbtns">
+        <button class="start" id="dRedo">Luyện lại các từ sai</button>
+        <button class="btn-ghost" id="dAgain">Làm lại lượt này</button>
+        <button class="btn-ghost" id="dBack">Chọn lại</button>
+      </div>
+    </section>
+
+    <section class="glass panel" id="nbPanel" hidden>
+      <div class="rd-head">
+        <button class="btn-ghost" id="nbBack">← Quay lại</button>
+        <div class="rd-title">📓 Mistake Notebook</div>
+      </div>
+      <p class="nb-sub" id="nbSub"></p>
+      <div class="nb-list" id="nbList"></div>
+      <button class="start" id="nbPractice">Luyện tập các từ này</button>
+    </section>
+  </div>
+
+  <div id="viewRead" hidden>
+    <section class="glass panel" id="rdList">
+      <div class="kicker">Reading Practice</div>
+      <h2>Bài khóa</h2>
+      <p class="sub2">Chọn bài để đọc, nghe phát âm, hoặc luyện gõ lại nguyên văn bài khóa.</p>
+      <div class="rd-grid" id="rdGrid"></div>
+    </section>
+
+    <section class="glass panel" id="rdLesson" hidden>
+      <div class="rd-head">
+        <button class="btn-ghost" id="rdBack">← Danh sách bài</button>
+        <div class="rd-title" id="rdTitle"></div>
+      </div>
+      <div class="segs">
+        <button class="seg-btn on" id="rdModeRead">📖 Đọc</button>
+        <button class="seg-btn" id="rdModeType">⌨️ Typing Challenge</button>
+      </div>
+
+      <div id="rdReadPane">
+        <div class="rd-toggles">
+          <label class="chk"><input type="checkbox" id="showPy" checked> Pinyin</label>
+          <label class="chk"><input type="checkbox" id="showVi" checked> Bản dịch</label>
+          <button class="btn-ghost" id="rdPlayAll">🔊 Nghe cả bài</button>
+        </div>
+        <div id="rdSentences"></div>
+      </div>
+
+      <div id="rdTypePane" hidden>
+        <div class="lbl">Độ khó</div>
+        <div class="segs">
+          <button class="seg-btn on" data-diff="easy">Easy · Hán + Pinyin + Việt</button>
+          <button class="seg-btn" data-diff="medium">Medium · Pinyin + Việt</button>
+          <button class="seg-btn" data-diff="hard">Hard · Chỉ tiếng Việt</button>
+        </div>
+        <label class="chk chk-row"><input type="checkbox" id="ignorePunct" checked> Bỏ qua dấu câu và khoảng trắng</label>
+        <div class="rd-ref" id="rdRef"></div>
+        <textarea id="rdInput" class="rd-input" rows="6" placeholder="Gõ lại bài khóa bằng bộ gõ tiếng Trung…"></textarea>
+        <div class="rd-bar">
+          <span id="rdTimer">00:00</span>
+          <button class="start rd-finish" id="rdFinish">Hoàn thành</button>
+          <button class="btn-ghost" id="rdRetry">Luyện lại</button>
+        </div>
+        <div id="rdResult" hidden></div>
+      </div>
+    </section>
+  </div>
+</div>
+<button class="fb-fab" id="fbOpen" aria-haspopup="dialog" aria-label="Feedback">
+  <span class="fb-tag">Feedback</span>
+  <svg viewBox="0 0 64 56" width="70" height="61" aria-hidden="true">
+    <rect x="28" y="40" width="8" height="12" rx="2" fill="#6b4a6e"/>
+    <path d="M9 44 H55 V26 Q55 10 32 10 Q9 10 9 26 Z" fill="#ff8fc8" stroke="#2b1438" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="16" y="30" width="32" height="4" rx="2" fill="#2b1438"/>
+    <line x1="52" y1="18" x2="52" y2="4" stroke="#2b1438" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M52 4 H61 L57 9 L61 14 H52 Z" fill="#ffc2e2" stroke="#2b1438" stroke-width="1.8" stroke-linejoin="round"/>
+  </svg>
+</button>
+
+<div class="fb-overlay" id="fbOverlay" hidden>
+  <div class="glass fb-modal" role="dialog" aria-modal="true" aria-labelledby="fbTitle">
+    <div class="fb-head">
+      <h2 id="fbTitle">Help us grow ✉️</h2>
+      <button class="fb-x" id="fbClose" aria-label="Đóng">✕</button>
+    </div>
+    <form id="fbForm" novalidate>
+      <div class="lbl">Loại phản hồi</div>
+      <div class="fb-types" id="fbTypes"></div>
+
+      <div class="lbl">Mức độ hài lòng</div>
+      <div class="fb-stars" id="fbStars"></div>
+
+      <div class="lbl">Nội dung phản hồi</div>
+      <textarea class="fb-input" id="fbMessage" rows="5" placeholder="Bạn muốn góp ý điều gì?"></textarea>
+
+      <div class="fb-status" id="fbStatus" role="status"></div>
+      <button type="submit" class="start" id="fbSubmit">Submit Feedback</button>
+    </form>
+  </div>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
